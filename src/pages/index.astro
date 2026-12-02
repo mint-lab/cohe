@@ -298,7 +298,7 @@ const coverage = [
       <section id="apply" class="section" aria-labelledby="apply-title">
         <h2 id="apply-title">Run COHE on your CSVs</h2>
         <p class="reading-width">
-          From the artifact repository root, provide your scalar scores, a fixed prediction
+          From the root of the GitHub repository, provide your scalar scores, a fixed prediction
           split and completed policy results. These interface commands produce statistics;
           they do not decide whether a gate passes or assign a reporting tier.
           Match scores by unique <code>sample_id</code>;
@@ -365,7 +365,7 @@ python scripts/run_stage3_transfer_summary.py \\
         <h2 id="reproducibility-title">Reproducibility</h2>
         <p class="reading-width">The <a href={release}>v1.0-neurips2026 release</a> includes code, seven CIFAR-100 proxy arrays, aggregate and seed-level records, and 234 author-trained checkpoints.</p>
         <h3 class="reproduce-title">Reproduce the paper</h3>
-        <p class="reading-width">From the artifact repository root, verify all released DINOv2 conditions, DDPM ordering pairs and ImageNet-1K endpoints against completed experiment records:</p>
+        <p class="reading-width">From the root of the GitHub repository, verify all released DINOv2 conditions, DDPM ordering pairs and ImageNet-1K endpoints against completed experiment records:</p>
         <pre class="reproduce-command"><code>python scripts/reproduce.py --experiment paper_results</code></pre>
         <a class="source-link" href={source('scripts/reproduce.py')}>Result verification script</a>
         <div class="table-scroll coverage-table" tabindex="0" role="region" aria-label="Experiment reproduction coverage">
@@ -396,7 +396,7 @@ python scripts/run_stage3_transfer_summary.py \\
         <pre><code id="bibtex">{bibtex}</code></pre>
       </section>
     </main>
-    <footer class="site-footer container"><span>Dayena Jeong and Sunglok Choi</span><a href={artifact}>Scientific artifact</a></footer>
+    <footer class="site-footer container"><span>Dayena Jeong and Sunglok Choi</span><a href={artifact}>GitHub repository</a></footer>
     <script>
       const menu = document.querySelector<HTMLDetailsElement>('#mobile-navigation');
       menu?.querySelectorAll('a').forEach(link => link.addEventListener('click', () => { menu.open = false; }));
