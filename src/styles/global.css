@@ -48,9 +48,6 @@ main { padding-top: 64px; }
 .affiliations summary { width: fit-content; margin-inline: auto; cursor: pointer; }
 .affiliations p { margin-top: 5px; }
 .hero-summary { margin: 25px auto 0; font-size: 18px; line-height: 1.6; }
-.hero-actions { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); width: min(100%, 760px); gap: 10px; margin: 24px auto 0; }
-.hero-actions > .button { width: 100%; min-width: 0; margin: 0; padding-inline: 10px; white-space: nowrap; }
-.hero-actions > :not(.button) { display: none; }
 .button { display: inline-flex; min-height: 44px; align-items: center; justify-content: center; padding: 8px 22px; border: 1px solid #b9c0c8; border-radius: 3px; background: white; color: var(--ink); font-size: 14px; text-decoration: none; cursor: pointer; }
 .button:hover { border-color: var(--accent); background: var(--wash); }
 .proceedings-panel { display: flex; justify-content: space-between; align-items: center; gap: 24px; margin: 32px auto 0; padding: 20px 24px; max-width: 880px; border: 1px solid #c6dce7; border-left: 3px solid var(--teal); background: #f5fafc; }
@@ -237,7 +234,6 @@ code { font-family: Consolas, 'Liberation Mono', monospace; }
   .authors { margin-top: 14px; }
   .university { font-size: 14px; }
   .hero-summary { margin-top: 20px; font-size: 17px; }
-  .hero-actions { margin-top: 20px; gap: 8px; }
   .button { padding-inline: 18px; }
   .overview { padding-top: 26px; }
   .proceedings-panel { flex-direction: column; align-items: flex-start; gap: 14px; padding: 18px; margin-top: 26px; }
@@ -306,7 +302,6 @@ code { font-family: Consolas, 'Liberation Mono', monospace; }
 .authors sup { margin-left: 2px; }
 .university { margin-top: 7px; font-size: 14px; }
 .affiliations { margin-top: 3px; font-size: 13px; }
-.hero-actions { gap: 10px; margin-top: 24px; }
 .button { border-radius: 7px; border-color: #cfd9e3; font-weight: 550; padding-inline: 19px; gap: 10px; transition: background 150ms ease, border-color 150ms ease; }
 .button span { font-size: 13px; color: var(--muted); }
 .hero-insight { display: grid; grid-template-columns: minmax(0,1.15fr) minmax(0,1fr); gap: 32px; align-items: center; margin-top: 45px; padding: 30px 36px; text-align: left; background: #f1f6fa; border: 1px solid #dce7ee; border-radius: 13px; }
@@ -394,7 +389,6 @@ pre { border-radius: 8px; background: #f4f7fa; }
   .hero h1 { font-size: 29px; letter-spacing: -.045em; }
   .hero h1 .hero-acronym { font-size: 54px; }
   .hero .venue { font-size: 11px; margin-bottom: 15px; gap: 6px; }
-  .hero-actions { margin-top: 19px; }
   .button { font-size: 13px; padding-inline: 14px; min-height: 43px; }
   .hero-insight { padding: 20px; margin-top: 30px; gap: 18px; border-radius: 11px; }
   .hero-evidence { gap: 8px; }
@@ -420,12 +414,55 @@ pre { border-radius: 8px; background: #f4f7fa; }
   .hero-evidence { grid-template-columns: 1fr; }
 }
 
-/* Keep paper resources equal in size and evenly spaced at every width. */
+
+/* Fixed resource slots prevent inserted link decorations from changing the layout. */
+.hero-actions { width: min(100%, 760px); margin: 24px auto 0; }
+.hero-actions > :not(.resource-list) { display: none; }
+.hero-actions .resource-list {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-areas: "paper slides poster code checkpoints";
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.resource-list > :not(.resource-slot) { display: none; }
+.resource-slot { min-width: 0; margin: 0; padding: 0; list-style: none; }
+.resource-slot[data-slot="paper"] { grid-area: paper; }
+.resource-slot[data-slot="slides"] { grid-area: slides; }
+.resource-slot[data-slot="poster"] { grid-area: poster; }
+.resource-slot[data-slot="code"] { grid-area: code; }
+.resource-slot[data-slot="checkpoints"] { grid-area: checkpoints; }
+.resource-slot > :not(a.button) { display: none; }
+.hero-actions .resource-slot > a.button {
+  display: flex;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 10px;
+  margin: 0;
+  white-space: nowrap;
+  background: white;
+  color: var(--ink);
+  border: 1px solid #cfd9e3;
+  border-radius: 7px;
+  font-size: 14px;
+  font-weight: 550;
+  line-height: 1.4;
+}
+.hero-actions .resource-slot > a.button:hover { background: var(--wash); border-color: var(--accent); }
 @media (max-width: 760px) {
-  .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; width: min(100%, 466px); gap: 10px; }
-  .hero-actions > .button { flex: 0 0 calc((100% - 20px) / 3); width: auto; }
+  .hero-actions { width: min(100%, 466px); }
+  .hero-actions .resource-list {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-areas: "paper paper slides slides poster poster" ". code code checkpoints checkpoints .";
+  }
 }
 @media (max-width: 520px) {
-  .hero-actions { width: min(100%, 318px); }
-  .hero-actions > .button { flex-basis: calc((100% - 10px) / 2); }
+  .hero-actions { width: min(100%, 318px); margin-top: 19px; }
+  .hero-actions .resource-list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-areas: "paper paper slides slides" "poster poster code code" ". checkpoints checkpoints .";
+  }
+  .hero-actions .resource-slot > a.button { font-size: 13px; }
 }

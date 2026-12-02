@@ -22,7 +22,7 @@ const coverage = [
   ['CIFAR-100, ResNet-18', 'Training', 'Available', 'Available', '120', 'Dataset and score inputs required.'],
   ['CIFAR-100, ResNet-50', 'Training', 'Available', 'Available', 'Not retained', 'Second-learner results remain available.'],
   ['DINOv2 selection', 'Selection', 'Available', 'Available', 'Not retained', 'Scalar ranks and all reported conditions included.'],
-  ['DDPM ordering', 'Ordering', 'Available', 'Available', '18 of 24', 'Random and Easy-to-Hard seeds 0–2 are missing.'],
+  ['DDPM ordering', 'Ordering', 'Available', 'Available', '18 of 24', 'Random and Easy-to-Hard seeds 0 to 2 are missing.'],
   ['ImageNet-10', 'Scoring / fine-tuning', 'Available', 'Available', 'Not retained', 'Imagenette and score inputs required.'],
   ['ImageNet-1K VAE selection', 'Scoring / training', 'Available', 'Available', '20', 'ImageNet, VAE weights and training scores required.'],
 ];
@@ -33,7 +33,7 @@ const coverage = [
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title} · NeurIPS 2026</title>
+    <title>{title} | NeurIPS 2026</title>
     <meta name="description" content={description} />
     <meta name="theme-color" content="#f8fafc" />
     <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
@@ -82,19 +82,20 @@ const coverage = [
             <p><sup>2</sup> Department of Computer Science and Engineering</p>
           </details>
           <nav class="hero-actions" aria-label="Paper resources">
-            <a class="button" data-resource="paper" href={`${base}paper.pdf`}>Paper <span aria-hidden="true">↗</span></a>
-            <a class="button" data-resource="slides" href={`${base}slides.pdf`}>Slides <span aria-hidden="true">↗</span></a>
-            <a class="button" data-resource="poster" href={`${base}poster.pdf`}>Poster <span aria-hidden="true">↗</span></a>
-            <a class="button" data-resource="code" href={artifact}>Code <span aria-hidden="true">↗</span></a>
-            <a class="button" data-resource="checkpoints" href={release}>Checkpoints <span aria-hidden="true">↗</span></a>
+            <ul class="resource-list" role="list">
+              <li class="resource-slot" data-slot="paper"><a class="button" data-resource="paper" href={`${base}paper.pdf`}>Paper</a></li>
+              <li class="resource-slot" data-slot="slides"><a class="button" data-resource="slides" href={`${base}slides.pdf`}>Slides</a></li>
+              <li class="resource-slot" data-slot="poster"><a class="button" data-resource="poster" href={`${base}poster.pdf`}>Poster</a></li>
+              <li class="resource-slot" data-slot="code"><a class="button" data-resource="code" href={artifact}>Code</a></li>
+              <li class="resource-slot" data-slot="checkpoints"><a class="button" data-resource="checkpoints" href={release}>Checkpoints</a></li>
+            </ul>
           </nav>
         </div>
         <div class="hero-insight">
           <div class="insight-copy">
-            <p class="eyebrow">Key insight</p>
             <h2>Predicting difficulty does not guarantee useful data selection.</h2>
-            <p>COHE evaluates alignment, held-out prediction and operational transfer separately. DINOv2 isolation can predict when a sample is first learned, yet selecting its hardest-ranked samples can reduce accuracy.</p>
-            <a class="insight-link" href="#framework">Explore the framework <span aria-hidden="true">→</span></a>
+            <p>DINOv2 isolation predicts when samples are first learned, but selecting the hardest samples by this score reduces accuracy in our experiments. COHE evaluates alignment, held-out prediction and transfer separately.</p>
+            <a class="insight-link" href="#framework">COHE framework</a>
           </div>
           <div class="hero-evidence" aria-label="Representative experimental results">
             <a class="metric-card metric-predict" href="#dinov2-selection">
@@ -114,12 +115,11 @@ const coverage = [
       <Proceedings />
 
       <section id="abstract" class="section overview" aria-labelledby="abstract-title">
-        <p class="eyebrow">Motivation</p>
-        <h2 id="abstract-title">Do different models find the same images difficult?</h2>
+        <h2 id="abstract-title">Motivation</h2>
         <div class="motivation-layout"><div class="study-copy">
-          <p>COHE examines whether label-free sample scores support claims about discriminative difficulty and downstream usefulness. It evaluates dependence, held-out prediction, and operational transfer as distinct forms of evidence.</p>
-          <p>We compare reconstruction, denoising, token-likelihood, and DINOv2 isolation scores with supervised targets, then test subset selection, full-data ordering, and retrieval against matched baselines.</p>
-          <a class="source-link" href={`${base}paper.pdf#page=1`}>Read the full abstract in the paper →</a>
+          <p>We study whether label-free difficulty scores agree with classifier difficulty and whether they are useful for data selection.</p>
+          <p>We compare reconstruction, denoising, token likelihood and DINOv2 isolation scores with supervised targets. We also test subset selection, full-data ordering and retrieval against matched baselines.</p>
+          <a class="source-link" href={`${base}paper.pdf#page=1`}>Read the abstract</a>
         </div>
         <figure class="research-figure motivation-figure">
           <a href={`${base}figures/motivation-latest.png`}><img src={`${base}figures/motivation-latest.png`} alt="CIFAR-100 examples in four combinations of easy and hard generative and discriminative difficulty." width="1251" height="501" loading="lazy" /></a>
@@ -133,7 +133,6 @@ const coverage = [
 
       <section id="results" class="section" aria-labelledby="results-title">
         <span id="findings" class="anchor-alias" aria-hidden="true"></span>
-        <p class="eyebrow">Evidence</p>
         <h2 id="results-title">Experimental results</h2>
         <p class="reading-width">Selection, ordering and retrieval test different uses of a difficulty score.</p>
         <div class="result-figures">
@@ -278,17 +277,16 @@ const coverage = [
       </section>
 
       <section id="materials" class="section materials" aria-labelledby="materials-title">
-        <p class="eyebrow">NeurIPS 2026</p>
         <h2 id="materials-title">Presentation materials</h2>
         <p>Explore the full presentation and conference poster.</p>
         <div class="materials-grid">
           <a class="material-card" href={`${base}slides.pdf`}>
             <div class="material-preview"><img src={`${base}figures/slides-preview.png`} alt="COHE presentation title slide" width="900" height="507" loading="lazy" /></div>
-            <div class="material-description"><div><strong>Presentation slides</strong><span>PDF · 47 slides</span></div><span class="material-arrow" aria-hidden="true">↗</span></div>
+            <div class="material-description"><div><strong>Presentation slides</strong><span>47 slides (PDF)</span></div><span class="material-arrow" aria-hidden="true">↗</span></div>
           </a>
           <a class="material-card" href={`${base}poster.pdf`}>
             <div class="material-preview"><img src={`${base}figures/poster-preview.png`} alt="NeurIPS 2026 COHE conference poster" width="900" height="579" loading="lazy" /></div>
-            <div class="material-description"><div><strong>Conference poster</strong><span>PDF · Full resolution</span></div><span class="material-arrow" aria-hidden="true">↗</span></div>
+            <div class="material-description"><div><strong>Conference poster</strong><span>Full-resolution PDF</span></div><span class="material-arrow" aria-hidden="true">↗</span></div>
           </a>
         </div>
       </section>
@@ -383,7 +381,7 @@ python scripts/run_stage3_transfer_summary.py \\
         <ul>
           <li>Selection and ordering results concern the tested scores, learners, budgets and checkpoint rules. Other curricula, weighting methods and tasks were not evaluated.</li>
           <li>DINOv2's first-learning prediction and selection accuracy use different targets. First-learning and GradNorm signals are target-specific; scalar fits do not measure all information in a representation.</li>
-          <li>The DDPM control cannot tell whether the harm comes from score–sample correspondence or from blocked scheduling.</li>
+          <li>The DDPM control cannot tell whether the harm comes from the correspondence between scores and samples or from blocked scheduling.</li>
           <li>The positive control tests retrieval, rather than retraining. The shaded near-zero band is descriptive, not a universal pass/fail threshold; a new audit must specify its criteria.</li>
         </ul>
       </aside>
