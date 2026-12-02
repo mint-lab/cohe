@@ -13,8 +13,7 @@ const tiers = [
   ['Weak evidence', 'Support is incomplete or inconclusive, including agreement at G1 alone.'],
   ['No reliable transfer', 'G2 is measured weak or G3 has no reliable benefit, without matched positive G1 and G2 evidence.'],
 ];
-const flow = `${import.meta.env.BASE_URL}figures/cohe-protocol-web.svg`;
-const mobileFlow = `${import.meta.env.BASE_URL}figures/cohe-protocol-web-mobile.svg`;
+const flow = `${import.meta.env.BASE_URL}figures/framework-slide7.png`;
 ---
 
 <section id="framework" class="section framework" aria-labelledby="framework-title">
@@ -26,10 +25,7 @@ const mobileFlow = `${import.meta.env.BASE_URL}figures/cohe-protocol-web-mobile.
   </p>
   <figure class="paper-figure protocol-figure">
     <a href={flow} aria-label="Open the COHE audit flow at full resolution">
-      <picture>
-        <source media="(max-width: 600px)" srcset={mobileFlow} width="480" height="760" />
-        <img src={flow} alt="A proxy–target–protocol tuple feeds three parallel evidence gates: dependence, held-out prediction and operational transfer. Joint evidence supports one of six reporting tiers; the gates are not a sequential cascade." loading="lazy" width="1100" height="500" />
-      </picture>
+      <img src={flow} alt="The audit tuple (proxy, target and protocol), three separately evaluated evidence gates (alignment, prediction and transfer), and six supported reporting tiers." loading="lazy" width="2362" height="740" />
     </a>
     <figcaption>Separately evaluated gates, combined evidence. <a href={flow}>View at full size</a></figcaption>
   </figure>
