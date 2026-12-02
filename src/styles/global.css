@@ -422,7 +422,7 @@ pre { border-radius: 8px; background: #f4f7fa; }
   .material-arrow { font-size: 15px; }
   .tier-legend { padding-inline: 12px; }
 }
-@media (max-width: 350px) {
+@media (max-width: 375px) {
   .hero-evidence { grid-template-columns: 1fr; }
 }
 
@@ -477,4 +477,16 @@ pre { border-radius: 8px; background: #f4f7fa; }
     grid-template-areas: "paper paper slides slides" "poster poster code code" ". checkpoints checkpoints .";
   }
   .hero-actions .resource-slot > a.button { font-size: 13px; }
+}
+
+/* Keep headings balanced and narrow-screen measurements readable. */
+.hero h1 .title-line { text-wrap: balance; }
+h2, h3, .experiment-title, .material-description strong { text-wrap: balance; }
+.experiment-summary-copy, .material-description > div, .figure-heading h3 { min-width: 0; }
+.material-arrow { flex-shrink: 0; }
+@media (max-width: 420px) {
+  .effect-row { grid-template-columns: minmax(0, 1fr); row-gap: 6px; }
+  .effect-row .effect-label { grid-column: 1; grid-row: 1; }
+  .effect-row .interval-label { grid-column: 1; grid-row: 2; text-align: left; }
+  .effect-row svg { grid-column: 1; grid-row: 3; }
 }
