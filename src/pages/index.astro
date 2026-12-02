@@ -280,14 +280,18 @@ const coverage = [
         <h2 id="materials-title">Presentation materials</h2>
         <p>Explore the full presentation and conference poster.</p>
         <div class="materials-grid">
+          <div class="material-slot" data-material="slides">
           <a class="material-card" href={`${base}slides.pdf`}>
             <div class="material-preview"><img src={`${base}figures/slides-preview.png`} alt="COHE presentation title slide" width="900" height="507" loading="lazy" /></div>
             <div class="material-description"><div><strong>Presentation slides</strong><span>47 slides (PDF)</span></div><span class="material-arrow" aria-hidden="true">↗</span></div>
           </a>
+          </div>
+          <div class="material-slot" data-material="poster">
           <a class="material-card" href={`${base}poster.pdf`}>
             <div class="material-preview"><img src={`${base}figures/poster-preview.png`} alt="NeurIPS 2026 COHE conference poster" width="900" height="579" loading="lazy" /></div>
             <div class="material-description"><div><strong>Conference poster</strong><span>Full-resolution PDF</span></div><span class="material-arrow" aria-hidden="true">↗</span></div>
           </a>
+          </div>
         </div>
       </section>
 
