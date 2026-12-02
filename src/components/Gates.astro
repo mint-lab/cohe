@@ -1,8 +1,8 @@
 ---
 import { source } from '../data/results';
 const gates = [
-  { name: 'Dependence', question: 'Do the rankings agree?', explanation: 'Compare the proxy with the target on matched samples using Pearson r and Spearman ρ.' },
-  { name: 'Prediction', question: 'Can it predict unseen samples?', explanation: 'Fit on the training split and measure R² on held-out target values.' },
+  { name: 'Alignment', question: 'Do the rankings agree?', explanation: 'Compare the proxy with the target on matched samples using Pearson r and Spearman ρ.' },
+  { name: 'Prediction', question: 'Can it predict held-out target values?', explanation: 'Fit on the training split and measure R² on held-out target values.' },
   { name: 'Transfer', question: 'Does using the score help?', explanation: 'Compare the declared policy with a matched baseline, including uncertainty in the downstream metric.' },
 ];
 const tiers = [
@@ -18,7 +18,8 @@ const mobileFlow = `${import.meta.env.BASE_URL}figures/cohe-protocol-web-mobile.
 ---
 
 <section id="framework" class="section framework" aria-labelledby="framework-title">
-  <h2 id="framework-title">Dependence, prediction and transfer</h2>
+  <p class="eyebrow">Method</p>
+  <h2 id="framework-title">Alignment, prediction and transfer</h2>
   <p class="reading-width">
     The paper calls this <strong>non-transitivity</strong>: ranking agreement, held-out
     prediction and downstream benefit do not automatically imply one another.

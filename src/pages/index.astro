@@ -14,6 +14,7 @@ const socialImage = canonical ? new URL('og-image.png', canonical).href : `${bas
 const navigation = [
   { href: '#framework', label: 'Framework' },
   { href: '#results', label: 'Results' },
+  { href: '#materials', label: 'Materials' },
   { href: '#reproducibility', label: 'Reproducibility' },
   { href: '#citation', label: 'Citation' },
 ];
@@ -34,7 +35,7 @@ const coverage = [
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title} · NeurIPS 2026</title>
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#FFFFFF" />
+    <meta name="theme-color" content="#f8fafc" />
     <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
     {canonical && <link rel="canonical" href={canonical} />}
     <meta property="og:type" content="website" />
@@ -70,38 +71,60 @@ const coverage = [
     </header>
     <main id="main" class="container">
       <header class="hero" aria-labelledby="hero-question">
-        <h1 id="hero-question">When does a sample difficulty proxy actually help?</h1>
-        <p id="paper-title" class="paper-title">{title}</p>
-        <p class="venue">NeurIPS 2026 · Evaluations &amp; Datasets</p>
-        <p class="authors">Dayena Jeong<sup>1</sup> and Sunglok Choi<sup>2</sup></p>
-        <p class="university">Seoul National University of Science and Technology</p>
-        <details class="affiliations">
-          <summary>Affiliations</summary>
-          <p><sup>1</sup> Department of Defense Artificial Intelligence Applications</p>
-          <p><sup>2</sup> Department of Computer Science and Engineering</p>
-        </details>
-        <p class="hero-summary">
-          <strong>TL;DR:</strong> DINOv2 isolation predicts when samples are first learned,
-          yet training on its hardest-ranked samples reduces accuracy in the tested settings.
-        </p>
-        <nav class="hero-actions" aria-label="Paper resources">
-          <a class="button" data-resource="paper" href={`${base}paper.pdf`}>Paper</a>
-          <a class="button" data-resource="slides" href={`${base}slides.pdf`}>Slides</a>
-          <a class="button" data-resource="poster" href={`${base}poster.pdf`}>Poster</a>
-          <a class="button" data-resource="code" href={artifact}>Code</a>
-          <a class="button" data-resource="checkpoints" href={release}>Checkpoints</a>
-        </nav>
+        <div class="hero-identity">
+          <p class="venue"><span class="venue-dot"></span> NeurIPS 2026 <span class="venue-separator"></span> Evaluations &amp; Datasets</p>
+          <h1 id="hero-question"><span class="hero-acronym">COHE</span><span>Auditing Non-Transitivity in Sample Difficulty Proxies for Vision Models</span></h1>
+          <p class="authors">Dayena Jeong<sup>1</sup> and Sunglok Choi<sup>2</sup></p>
+          <p class="university">Seoul National University of Science and Technology (SeoulTech)</p>
+          <details class="affiliations">
+            <summary>Affiliations</summary>
+            <p><sup>1</sup> Department of Defense Artificial Intelligence Applications</p>
+            <p><sup>2</sup> Department of Computer Science and Engineering</p>
+          </details>
+          <nav class="hero-actions" aria-label="Paper resources">
+            <a class="button primary-button" data-resource="paper" href={`${base}paper.pdf`}>Paper <span aria-hidden="true">↗</span></a>
+            <a class="button" data-resource="slides" href={`${base}slides.pdf`}>Slides <span aria-hidden="true">↗</span></a>
+            <a class="button" data-resource="poster" href={`${base}poster.pdf`}>Poster <span aria-hidden="true">↗</span></a>
+            <a class="button" data-resource="code" href={artifact}>Code <span aria-hidden="true">↗</span></a>
+            <a class="button" data-resource="checkpoints" href={release}>Checkpoints <span aria-hidden="true">↗</span></a>
+          </nav>
+        </div>
+        <div class="hero-insight">
+          <div class="insight-copy">
+            <p class="eyebrow">Key insight</p>
+            <h2>Predicting difficulty does not guarantee useful data selection.</h2>
+            <p>COHE evaluates alignment, held-out prediction and operational transfer separately. DINOv2 isolation can predict when a sample is first learned, yet selecting its hardest-ranked samples can reduce accuracy.</p>
+            <a class="insight-link" href="#framework">Explore the framework <span aria-hidden="true">→</span></a>
+          </div>
+          <div class="hero-evidence" aria-label="Representative experimental results">
+            <a class="metric-card metric-predict" href="#dinov2-selection">
+              <span class="metric-kicker">G2 <span>Prediction</span></span>
+              <strong>R² = {number(results.firstLearning.r2, 4)}</strong>
+              <span>DINOv2 first-learning prediction</span>
+            </a>
+            <a class="metric-card metric-transfer" href="#dinov2-selection">
+              <span class="metric-kicker">G3 <span>Selection</span></span>
+              <strong>{number(results.dino[0].delta)} <small>pp</small></strong>
+              <span>Accuracy vs. Random at a 10% budget</span>
+            </a>
+          </div>
+        </div>
       </header>
 
       <Proceedings />
 
       <section id="abstract" class="section overview" aria-labelledby="abstract-title">
-        <h2 id="abstract-title">The study</h2>
-        <div class="study-copy">
+        <p class="eyebrow">Motivation</p>
+        <h2 id="abstract-title">Do different models find the same images difficult?</h2>
+        <div class="motivation-layout"><div class="study-copy">
           <p>COHE examines whether label-free sample scores support claims about discriminative difficulty and downstream usefulness. It evaluates dependence, held-out prediction, and operational transfer as distinct forms of evidence.</p>
           <p>We compare reconstruction, denoising, token-likelihood, and DINOv2 isolation scores with supervised targets, then test subset selection, full-data ordering, and retrieval against matched baselines.</p>
+          <a class="source-link" href={`${base}paper.pdf#page=1`}>Read the full abstract in the paper →</a>
         </div>
-        <a class="source-link" href={`${base}paper.pdf#page=1`}>Read the full abstract in the paper</a>
+        <figure class="research-figure motivation-figure">
+          <a href={`${base}figures/motivation-latest.png`}><img src={`${base}figures/motivation-latest.png`} alt="CIFAR-100 examples in four combinations of easy and hard generative and discriminative difficulty." width="1251" height="501" loading="lazy" /></a>
+          <figcaption>CIFAR-100 training examples where generative and discriminative difficulty rankings agree or disagree. From the NeurIPS 2026 poster.</figcaption>
+        </figure></div>
       </section>
 
       <Gates />
@@ -110,8 +133,22 @@ const coverage = [
 
       <section id="results" class="section" aria-labelledby="results-title">
         <span id="findings" class="anchor-alias" aria-hidden="true"></span>
+        <p class="eyebrow">Evidence</p>
         <h2 id="results-title">Experimental results</h2>
         <p class="reading-width">Selection, ordering and retrieval test different uses of a difficulty score.</p>
+        <div class="result-figures">
+          <figure class="research-figure">
+            <div class="figure-heading"><span class="gate-chip g1">G1</span><h3>Difficulty is target-specific</h3></div>
+            <a href={`${base}figures/alignment-latest.png`}><img src={`${base}figures/alignment-latest.png`} alt="Spearman correlations for representative generative proxies with CE, margin and GradNorm on CIFAR-100 and ImageNet-1K." width="1051" height="781" loading="lazy" /></a>
+            <figcaption>CE and margin show weak alignment with generative proxies, while GradNorm exhibits stronger target-specific relationships. Representative values from the NeurIPS poster.</figcaption>
+          </figure>
+          <figure class="research-figure">
+            <div class="figure-heading"><span class="gate-chip g3">G3</span><h3>No consistent selection gain</h3></div>
+            <a href={`${base}figures/selection-latest.png`}><img src={`${base}figures/selection-latest.png`} alt="Accuracy differences versus Random for CIFAR-100 Gen-Hard and Disc-Hard selection across four budgets, and ImageNet-1K VAE-hard at 30%." width="1251" height="666" loading="lazy" /></a>
+            <figcaption>CIFAR-100 selection results and the ImageNet-1K VAE-hard result at 30%. Differences are in percentage points; error bars are 95% confidence intervals.</figcaption>
+          </figure>
+        </div>
+        <h3 class="details-heading">Detailed experiments</h3>
         <p id="effect-plot-note" class="chart-note reading-width">
           In the DINOv2 and DDPM difference plots, negative values favor the baseline.
           Whiskers are paired Student-t 95% confidence intervals.
@@ -229,15 +266,31 @@ const coverage = [
           <h3 class="sr-only">Held-out predictive validity</h3>
           <p class="experiment-meta">Single-proxy linear fits and multi-proxy HistGBDT are evaluated over five held-out split seeds on CIFAR-100. The targets include CE, margin, GradNorm and training dynamics.</p>
           <figure class="paper-figure">
-            <a href={`${base}figures/predictive-validity.svg`} aria-label="Open the predictive validity figure at full resolution">
-              <img src={`${base}figures/predictive-validity.svg`} alt="Held-out R-squared for single and multi-proxy predictors. CE and margin are close to zero; first-learning has a larger value." loading="lazy" width="539.163375" height="203.372584" />
+            <a href={`${base}figures/prediction-latest.png`} aria-label="Open the predictive validity figure at full resolution">
+              <img src={`${base}figures/prediction-latest.png`} alt="Held-out R-squared for single and multi-proxy predictors. CE and margin are close to zero; first-learning has a larger value." loading="lazy" width="1601" height="486" />
             </a>
-            <figcaption>Prediction from generative proxy scores. Error bars show 95% confidence intervals over held-out splits.</figcaption>
+            <figcaption>Prediction from generative proxy scores. The latest presentation shows mean ± standard deviation over five held-out splits.</figcaption>
           </figure>
-          <a class="source-link" href={`${base}figures/predictive-validity.svg`}>Full-size plot</a>
+          <a class="source-link" href={`${base}figures/prediction-latest.png`}>Full-size plot</a>
           <a class="source-link secondary-link" href={source('results/aggregate/predictive_validity/predictive_power_per_split.csv')}>Split records</a>
         </div>
         </ExperimentFold>
+      </section>
+
+      <section id="materials" class="section materials" aria-labelledby="materials-title">
+        <p class="eyebrow">NeurIPS 2026</p>
+        <h2 id="materials-title">Presentation materials</h2>
+        <p>Explore the full presentation and conference poster.</p>
+        <div class="materials-grid">
+          <a class="material-card" href={`${base}slides.pdf`}>
+            <div class="material-preview"><img src={`${base}figures/slides-preview.png`} alt="COHE presentation title slide" width="900" height="507" loading="lazy" /></div>
+            <div class="material-description"><div><strong>Presentation slides</strong><span>PDF · 47 slides</span></div><span class="material-arrow" aria-hidden="true">↗</span></div>
+          </a>
+          <a class="material-card" href={`${base}poster.pdf`}>
+            <div class="material-preview"><img src={`${base}figures/poster-preview.png`} alt="NeurIPS 2026 COHE conference poster" width="900" height="579" loading="lazy" /></div>
+            <div class="material-description"><div><strong>Conference poster</strong><span>PDF · Full resolution</span></div><span class="material-arrow" aria-hidden="true">↗</span></div>
+          </a>
+        </div>
       </section>
 
       <section id="apply" class="section" aria-labelledby="apply-title">
