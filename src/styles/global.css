@@ -428,12 +428,12 @@ pre { border-radius: 8px; background: #f4f7fa; }
 
 
 /* Fixed resource slots prevent inserted link decorations from changing the layout. */
-.hero-actions { width: min(100%, 760px); margin: 24px auto 0; }
+.hero-actions { width: min(100%, 900px); margin: 24px auto 0; }
 .hero-actions > :not(.resource-list) { display: none; }
 .hero-actions .resource-list {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  grid-template-areas: "paper slides poster code checkpoints";
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-areas: "paper slides poster code checkpoints proceedings";
   gap: 10px;
   margin: 0;
   padding: 0;
@@ -446,6 +446,7 @@ pre { border-radius: 8px; background: #f4f7fa; }
 .resource-slot[data-slot="poster"] { grid-area: poster; }
 .resource-slot[data-slot="code"] { grid-area: code; }
 .resource-slot[data-slot="checkpoints"] { grid-area: checkpoints; }
+.resource-slot[data-slot="proceedings"] { grid-area: proceedings; }
 .resource-slot > :not(a.button) { display: none; }
 .hero-actions .resource-slot > a.button {
   display: flex;
@@ -463,18 +464,18 @@ pre { border-radius: 8px; background: #f4f7fa; }
   line-height: 1.4;
 }
 .hero-actions .resource-slot > a.button:hover { background: var(--wash); border-color: var(--accent); }
-@media (max-width: 760px) {
+@media (max-width: 850px) {
   .hero-actions { width: min(100%, 466px); }
   .hero-actions .resource-list {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-    grid-template-areas: "paper paper slides slides poster poster" ". code code checkpoints checkpoints .";
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-areas: "paper slides poster" "code checkpoints proceedings";
   }
 }
 @media (max-width: 520px) {
   .hero-actions { width: min(100%, 318px); margin-top: 19px; }
   .hero-actions .resource-list {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    grid-template-areas: "paper paper slides slides" "poster poster code code" ". checkpoints checkpoints .";
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas: "paper slides" "poster code" "checkpoints proceedings";
   }
   .hero-actions .resource-slot > a.button { font-size: 13px; }
 }
@@ -489,4 +490,36 @@ h2, h3, .experiment-title, .material-description strong { text-wrap: balance; }
   .effect-row .effect-label { grid-column: 1; grid-row: 1; }
   .effect-row .interval-label { grid-column: 1; grid-row: 2; text-align: left; }
   .effect-row svg { grid-column: 1; grid-row: 3; }
+}
+
+/* Author links and tier labels requested in the December review. */
+.author-list { display: flex; justify-content: center; align-items: flex-start; flex-wrap: wrap; gap: 14px 54px; margin-top: 24px; }
+.author-entry { min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 3px; }
+.author-name { font-size: 18px; font-weight: 600; color: var(--ink); text-decoration: none; }
+.author-name:hover { color: var(--accent); text-decoration: underline; }
+.author-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 4px 12px; font-size: 12px; }
+.author-links a { text-decoration: none; }
+.author-links a:hover { text-decoration: underline; }
+.author-list + .university { margin-top: 12px; }
+.tier-legend dt, .tier-result { display: flex; align-items: flex-start; gap: 8px; }
+.tier-badge { display: inline-flex; align-items: center; justify-content: center; min-width: 30px; min-height: 24px; flex: 0 0 auto; padding: 2px 6px; border-radius: 4px; background: #eee8fa; color: #5632b4; font-size: 12px; font-weight: 700; line-height: 1.25; }
+.tier-badge-neutral { background: #e9ecef; color: #505960; }
+.evidence-table .tier-result strong { font-weight: 600; }
+.evidence-table .tier-result + .cell-note { padding-left: 38px; }
+@media (max-width: 520px) {
+  .author-list { gap: 14px 26px; }
+  .author-name { font-size: 16px; }
+  .author-links { font-size: 11px; gap: 4px 8px; }
+}
+/* Avoid overlapping content in printed PDFs. */
+@media print {
+  .site-header { position: static; height: auto; padding-block: 12px; }
+  .skip-link, .mobile-nav { display: none !important; }
+  main { padding-top: 0; }
+  .result-figures .research-figure { display: block; }
+  .result-figures .research-figure > a { display: block; }
+  .result-figures, .research-figure, .materials-grid, .material-card, .tier-result { break-inside: avoid; }
+  .material-preview { aspect-ratio: auto; min-height: 0; }
+  .material-preview img { height: auto; }
+  .section h2, .details-heading { break-after: avoid; }
 }

@@ -2,13 +2,12 @@
 import '../styles/global.css';
 import Gates from '../components/Gates.astro';
 import EffectPlot from '../components/EffectPlot.astro';
-import Proceedings from '../components/Proceedings.astro';
 import EvidenceSummary from '../components/EvidenceSummary.astro';
 import ExperimentFold from '../components/ExperimentFold.astro';
-import { results, artifact, release, source, number, bibtex, summaryEvidence } from '../data/results';
+import { results, artifact, release, source, number, bibtex, summaryEvidence, paper, proceedings } from '../data/results';
 const base = import.meta.env.BASE_URL;
 const title = 'COHE: Auditing Non-Transitivity in Sample Difficulty Proxies for Vision Models';
-const description = 'COHE studies when sample difficulty scores predict learning and when they help data selection. NeurIPS 2026 Evaluations & Datasets.';
+const description = 'COHE studies when sample difficulty scores predict learning and when they help data selection. NeurIPS 2026 Evaluations & Datasets Track.';
 const canonical = Astro.site ? new URL(base, Astro.site).href : undefined;
 const socialImage = canonical ? new URL('og-image.png', canonical).href : `${base}og-image.png`;
 const navigation = [
@@ -72,15 +71,23 @@ const coverage = [
     <main id="main" class="container">
       <header class="hero" aria-labelledby="hero-question">
         <div class="hero-identity">
-          <p class="venue"><span class="venue-dot"></span> NeurIPS 2026 <span class="venue-separator"></span> Evaluations &amp; Datasets</p>
+          <p class="venue"><span class="venue-dot"></span> NeurIPS 2026 <span class="venue-separator"></span> Evaluations &amp; Datasets Track</p>
           <h1 id="hero-question"><span class="hero-acronym">COHE</span><span class="title-line">Auditing Non-Transitivity in</span><span class="title-line">Sample Difficulty Proxies for Vision Models</span></h1>
-          <p class="authors">Dayena Jeong<sup>1</sup> and Sunglok Choi<sup>2</sup></p>
+          <div class="author-list" aria-label="Authors">
+            <div class="author-entry">
+              <a class="author-name" href="https://openreview.net/profile?id=~Dayena_Jeong1" aria-label="Dayena Jeong's OpenReview profile">Dayena Jeong</a>
+              <div class="author-links">
+                <a href="https://openreview.net/profile?id=~Dayena_Jeong1">OpenReview</a>
+                <a href="https://github.com/DayenaJeong">GitHub</a>
+                <a href="https://www.linkedin.com/in/dayena-jeong/">LinkedIn</a>
+              </div>
+            </div>
+            <div class="author-entry">
+              <a class="author-name" href="https://mint-lab.github.io/sunglok/">Sunglok Choi</a>
+              <div class="author-links"><a href="https://mint-lab.github.io/sunglok/">Homepage</a></div>
+            </div>
+          </div>
           <p class="university">Seoul National University of Science and Technology (SeoulTech)</p>
-          <details class="affiliations">
-            <summary>Affiliations</summary>
-            <p><sup>1</sup> Department of Defense Artificial Intelligence Applications</p>
-            <p><sup>2</sup> Department of Computer Science and Engineering</p>
-          </details>
           <nav class="hero-actions" aria-label="Paper resources">
             <ul class="resource-list" role="list">
               <li class="resource-slot" data-slot="paper"><a class="button" data-resource="paper" href={`${base}paper.pdf`}>Paper</a></li>
@@ -88,6 +95,7 @@ const coverage = [
               <li class="resource-slot" data-slot="poster"><a class="button" data-resource="poster" href={`${base}poster.pdf`}>Poster</a></li>
               <li class="resource-slot" data-slot="code"><a class="button" data-resource="code" href={artifact}>Code</a></li>
               <li class="resource-slot" data-slot="checkpoints"><a class="button" data-resource="checkpoints" href={release}>Checkpoints</a></li>
+              <li class="resource-slot" data-slot="proceedings"><a class="button" data-resource="proceedings" href={proceedings.url ?? paper} title={proceedings.url ? "Published proceedings" : "NeurIPS paper record (proceedings forthcoming)"}>Proceedings</a></li>
             </ul>
           </nav>
         </div>
@@ -111,8 +119,6 @@ const coverage = [
           </div>
         </div>
       </header>
-
-      <Proceedings />
 
       <section id="abstract" class="section overview" aria-labelledby="abstract-title">
         <h2 id="abstract-title">Motivation</h2>
